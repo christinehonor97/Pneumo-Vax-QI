@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Age</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function setAge(age) {
+      localStorage.setItem("ageGroup", age);
+
+      if (age === "under18") location.href = "under18.html";
+      else if (age === "19-49") location.href = "comorbid.html";
+      else location.href = "age50.html";
+    }
+  </script>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="card">
+    <h2>What is the patient’s age?</h2>
+
+    <button class="btn" onclick="setAge('under18')">18 years and below</button>
+    <button class="btn" onclick="setAge('19-49')">19–49 years</button>
+    <button class="btn" onclick="setAge('50+')">50 years and above</button>
+  </div>
+
+</div>
+</body>
+</html>

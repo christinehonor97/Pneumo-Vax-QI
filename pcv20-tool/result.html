@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+  <div class="card">
+    <span class="pill">Result</span>
+    <h2>Clinical Assessment</h2>
+
+    <div id="output" class="small"></div>
+
+    <!-- NEW: Learn more button -->
+    <button class="btn" onclick="window.open('https://www.cdc.gov/pneumococcal/vaccines/index.html', '_blank')">
+      Learn more
+    </button>
+
+    <button class="btn btn-primary" onclick="location.href='index.html'">
+      Start new screening
+    </button>
+  </div>
+
+</div>
+
+<script>
+const age = localStorage.getItem("ageGroup");
+const risks = JSON.parse(localStorage.getItem("riskFactors") || "[]");
+const unsure = localStorage.getItem("unsure") === "true";
+const vax = localStorage.getItem("vax");
+
+let text = "";
+
+if (age === "19-49") {
+  if (risks.length > 0 || unsure) {
+    text = "Patient may be at increased risk for pneumococcal disease. Consider vaccination based on clinical judgment.";
+  } else {
+    text = "No major risk factors identified. Routine vaccination may not be indicated.";
+  }
+}
+
+if (age === "50+") {
+  if (vax === "no") {
+    text = "Patient may be eligible for PCV20 vaccination.";
+  } else if (vax === "yes") {
+    text = "Patient reports prior vaccination. Verify records for completeness.";
+  } else {
+    text = "Vaccination status unclear. Clinical review recommended.";
+  }
+}
+
+document.getElementById("output").innerText = text;
+</script>
+
+</body>
+</html>

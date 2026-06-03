@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vaccination History</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function setVax(v) {
+      localStorage.setItem("vax", v);
+      location.href = "result.html";
+    }
+  </script>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="card">
+    <h2>Pneumococcal vaccination history</h2>
+
+    <button class="btn" onclick="setVax('yes')">Previously vaccinated</button>
+    <button class="btn" onclick="setVax('no')">Not vaccinated</button>
+    <button class="btn" onclick="setVax('unsure')">Unsure</button>
+  </div>
+
+</div>
+</body>
+</html>

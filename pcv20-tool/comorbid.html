@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Risk Factors</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function next() {
+      let selected = [];
+      document.querySelectorAll("input[type=checkbox]:checked")
+        .forEach(i => selected.push(i.value));
+
+      localStorage.setItem("riskFactors", JSON.stringify(selected));
+      localStorage.setItem("unsure", document.getElementById("unsure").checked);
+
+      location.href = "result.html";
+    }
+  </script>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="card">
+    <h2>Select any risk factors</h2>
+    <p class="small">Select all that apply</p>
+
+    <label><input type="checkbox" value="lung"> Chronic lung disease (asthma/COPD)</label>
+    <label><input type="checkbox" value="heart"> Chronic heart disease</label>
+    <label><input type="checkbox" value="diabetes"> Diabetes</label>
+    <label><input type="checkbox" value="liver"> Chronic liver disease</label>
+    <label><input type="checkbox" value="kidney"> Chronic kidney disease</label>
+    <label><input type="checkbox" value="immune"> Weakened immune system</label>
+    <label><input type="checkbox" value="smoking"> Current smoker</label>
+
+    <label>
+      <input type="checkbox" id="unsure"> I’m not sure
+    </label>
+
+    <button class="btn btn-primary" onclick="next()">Continue</button>
+  </div>
+
+</div>
+</body>
+</html>
